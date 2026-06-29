@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JASTIP Layanan Akademik - Bagian Layanan</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navBg: '#1C1E26',       /* Midnight Space (Navbar) */
+                        bgKustom: '#1C1E26',    /* Midnight Space (Latar Belakang) */
+                        tombol: '#FF4B3E',      /* Coral Neon Red (Aksen & Tombol) */
+                        tulisan: '#E6E6E6',     /* Light Slate White (Teks Utama) */
+                        kontainer: '#262936',   /* Slate Dark (Box Konten / Card) */
+                        mutedText: '#9AA0B5'    /* Muted Gray-Blue untuk Deskripsi */
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-bgKustom min-h-screen text-tulisan flex flex-col justify-between scroll-smooth">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="bg-navBg px-4 md:px-12 py-4 shadow-md sticky top-0 z-50 border-b border-kontainer">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <!-- Logo / Brand -->
+            <div class="text-xl md:text-2xl font-black tracking-tight text-white">
+                JASTIP <span class="text-tombol font-semibold">Layanan Akademik</span>
+            </div>
+            
+            <!-- Navigasi & Tombol Aksi -->
+            <div class="flex flex-col sm:flex-row items-center gap-6 w-full sm:w-auto">
+                <nav class="flex gap-6 font-bold text-sm md:text-base text-tulisan">
+                    <a href="index.html" class="hover:text-tombol transition-colors">Home</a>
+                    <a href="layanan.html" class="hover:text-tombol transition-colors">Layanan</a>
+                    <a href="Alat_tulis.html" class="hover:text-tombol transition-colors">ATK</a>
+                </nav>
+                <a href="layanan_selengkapnya.html" class="w-full sm:w-auto text-center bg-transparent text-tombol font-bold px-5 py-2 rounded-lg border-2 border-tombol hover:bg-tombol hover:text-navBg transition-all duration-300 shadow-sm text-sm uppercase tracking-wider">
+                    Pesan Sekarang
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT - SECTION DAFTAR LAYANAN -->
+    <main id="layanan" class="flex-grow max-w-7xl mx-auto px-4 md:px-12 py-12 md:py-16 w-full">
+        
+        <!-- Header Judul & Deskripsi Sesuai Wireframe -->
+        <div class="max-w-5xl mb-12 space-y-4">
+            <h2 class="text-3xl md:text-4xl font-black text-white tracking-tight uppercase border-b-4 border-tombol inline-block pb-1">
+                Daftar Layanan
+            </h2>
+
+	        <div class="bg-kontainer p-4 rounded-xl border-l-4 border-tombol shadow-sm">
+                    <p class="text-sm md:text-base italic font-semibold text-white/90">
+                        "Kami paham setiap lembar skripsimu adalah perjuangan. Jasa titip cetak dan jilid ini hadir untuk memastikan draf tugas akhirmu diproses dengan kualitas cetak tajam dan jilidan yang kokoh serta rapi. Solusi praktis dan tepercaya untuk menyambut gelar barumu. Kamu fokus revisi, urusan fisik skripsi biar kami yang eksekusi!"
+                    </p>
+                </div>
+
+           </div>
+
+        <!-- Grid 3 Kolom untuk Card Layanan Sesuai Bentuk Kotak di Wireframe -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- Card 1: Jastip Jilid Skripsi -->
+            <div class="flex flex-col items-center space-y-4 group">
+                <div class="w-full bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-64 group-hover:border-tombol transition-all duration-300">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-3 text-sm md:text-base tracking-wide border-b border-gray-700/40">
+                        Jastip Jilid Skripsi
+                    </div>
+                    <!-- Foto Berkejelasan Tinggi untuk Jilid Dokumen -->
+                    <div class="flex-grow relative overflow-hidden bg-black/20">
+                        <img src="jilidskripsi.webp" 
+                             alt="Jastip Jilid Skripsi" 
+                             class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                    </div>
+                </div>
+                
+            </div>
+
+            <!-- Card 2: Jastip Print -->
+            <div class="flex flex-col items-center space-y-4 group">
+                <div class="w-full bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-64 group-hover:border-tombol transition-all duration-300">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-3 text-sm md:text-base tracking-wide border-b border-gray-700/40">
+                        Jastip print
+                    </div>
+                    <!-- Foto Berkejelasan Tinggi untuk Cetak/Dokumen Meja Kerja -->
+                    <div class="flex-grow relative overflow-hidden bg-black/20">
+                        <img src="jastip_print.avif" 
+                             alt="Jastip Print" 
+                             class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                    </div>
+                </div>
+                
+            </div>
+
+            <!-- Card 3: Jastip ATK -->
+            <div class="flex flex-col items-center space-y-4 group">
+                <div class="w-full bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-64 group-hover:border-tombol transition-all duration-300">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-3 text-sm md:text-base tracking-wide border-b border-gray-700/40">
+                        Jastip ATK
+                    </div>
+                    <!-- Foto Berkejelasan Tinggi untuk Alat Tulis -->
+                    <div class="flex-grow relative overflow-hidden bg-black/20">
+                        <img src="atk (2).jpg" 
+                             alt="Jastip ATK" 
+                             class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+<br>
+
+	    <div class="pt-2 flex justify-center">
+                <a href="layanan_selengkapnya.html" class="w-full sm:w-1/2 text-center bg-tombol text-navBg font-black py-3 rounded-xl shadow-md hover:bg-opacity-90 transition-opacity text-sm tracking-wide uppercase">
+                    Selengkapnya
+                </a>
+            </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-6 text-xs font-semibold bg-kontainer text-tulisan/40 border-t border-gray-800">
+        &copy; 2026 JASTIP Layanan Akademik.     </footer>
+
+</body>
+</html>

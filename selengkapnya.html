@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JASTIP Layanan Akademik - Jilid Skripsi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navBg: '#1C1E26',       /* Midnight Space (Navbar) */
+                        bgKustom: '#1C1E26',    /* Midnight Space (Latar Belakang) */
+                        tombol: '#FF4B3E',      /* Coral Neon Red (Aksen & Tombol) */
+                        tulisan: '#E6E6E6',     /* Light Slate White (Teks Utama) */
+                        kontainer: '#262936',   /* Slate Dark (Box Konten / Card) */
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-bgKustom min-h-screen text-tulisan flex flex-col justify-between scroll-smooth">
+
+    <header class="bg-navBg px-4 md:px-12 py-4 shadow-md sticky top-0 z-50 border-b border-kontainer">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="text-xl md:text-2xl font-black tracking-tight text-white">
+                JASTIP <span class="text-tombol font-semibold">Layanan Akademik</span>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row items-center gap-6 w-full sm:w-auto">
+                <nav class="flex gap-6 font-bold text-sm md:text-base text-tulisan">
+                    <a href="home.html" class="hover:text-tombol transition-colors">Home</a>
+                    <a href="layanan.html" class="hover:text-tombol transition-colors">Layanan</a>
+                    <a href="atk.html" class="hover:text-tombol transition-colors">ATK</a>
+                </nav>
+                <a href="#" class="w-full sm:w-auto text-center bg-transparent text-tombol font-bold px-5 py-2 rounded-lg border-2 border-tombol hover:bg-tombol hover:text-navBg transition-all duration-300 shadow-sm text-sm uppercase tracking-wider">
+                    Pesan Sekarang
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 md:px-12 py-12 w-full">
+        
+        <div class="flex items-center gap-4 mb-8">
+            <a href="layanan.html" class="text-2xl text-tulisan hover:text-tombol transition-colors" title="Kembali ke Layanan">
+                <i class="fa-solid fa-chevron-left"> </i>
+            </a>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight uppercase border-b-4 border-tombol inline-block pb-1">
+                Jastip Jilid Skripsi
+            </h1>
+        </div>
+
+        <div class="mb-10 space-y-3">
+            <p class="text-sm md:text-base italic font-semibold text-white/95 max-w-4xl bg-kontainer p-4 rounded-xl border-l-4 border-tombol shadow-sm">
+                "Jangan buang waktu antre jilid! Titipkan pada kami, Tinggal kirim dokumen langsung di proses, hasil kuat, elegan, dan siap bikin dosen terkesan."
+            </p>
+            <p class="text-tombol font-bold text-sm md:text-base animate-pulse tracking-wide pl-1">
+                Yok buruan di pesan, lagi ada PROMO ni !!!....
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-12">
+            
+            <div class="flex flex-col items-center justify-center relative p-8 bg-kontainer rounded-2xl min-h-[300px] border border-gray-700/30 shadow-xl group">
+    <div class="w-[524px] h-[324px] bg-gray-800/60 rounded-[50%_40%_60%_40%_/_40%_60%_40%_60%] overflow-hidden border-2 border-gray-600/60 group-hover:border-tombol transition-colors duration-300 shadow-inner">
+    <img src="jilidskripsi.webp" alt="Foto Jilid Skripsi" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+</div>
+      <div class="absolute bottom-6 left-8 text-tombol text-3xl transform -rotate-45 animate-bounce">
+        <i class="fa-solid fa-arrow-up"></i>
+    </div>
+</div>
+
+            <div class="bg-kontainer border border-gray-700/30 rounded-2xl overflow-hidden shadow-xl">
+                <div class="bg-gray-800/80 text-white text-center font-bold py-3.5 text-base tracking-wide border-b border-gray-700/40">
+                    Penjelasan
+                </div>
+                <div class="p-6 space-y-4 text-sm md:text-base">
+                    <div class="flex justify-between items-center border-b border-gray-700/30 pb-3">
+                        <span class="text-tulisan/60 font-semibold">Harga:</span>
+                        <span class="font-bold text-white">Rp 1.000 / 4 lembar</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-gray-700/30 pb-3">
+                        <span class="text-tulisan/60 font-semibold">Jasa antar:</span>
+                        <span class="font-bold text-tombol">20% dari total belanja</span>
+                    </div>
+                    <div class="flex justify-between items-center pb-1">
+                        <span class="text-tulisan/60 font-semibold">Estimasi:</span>
+                        <span class="font-bold text-emerald-400">1 - 2 jam</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="flex justify-center">
+            <button class="w-full sm:w-72 bg-tombol text-navBg font-black py-3.5 px-8 rounded-xl border-2 border-tombol hover:bg-transparent hover:text-tombol transition-all duration-300 shadow-md text-base uppercase tracking-wide">
+                Check Out
+            </button>
+        </div>
+
+    </main>
+
+    <footer class="text-center py-6 text-xs font-semibold bg-kontainer text-tulisan/40 border-t border-gray-800">
+        &copy; 2026 JASTIP Layanan Akademik.
+    </footer>
+
+</body>
+</html>

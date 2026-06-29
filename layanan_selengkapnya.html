@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penjelasan Selengkapnya - JASTIP Layanan Akademik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navBg: '#1C1E26',       /* Midnight Space (Navbar) */
+                        bgKustom: '#1C1E26',    /* Midnight Space (Latar Belakang) */
+                        tombol: '#FF4B3E',      /* Coral Neon Red (Aksen & Tombol) */
+                        tulisan: '#E6E6E6',     /* Light Slate White (Teks Utama) */
+                        kontainer: '#262936',   /* Slate Dark (Box Konten / Card) */
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-bgKustom min-h-screen text-tulisan flex flex-col justify-between scroll-smooth">
+
+    <header class="bg-navBg px-4 md:px-12 py-4 shadow-md sticky top-0 z-50 border-b border-kontainer">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="text-xl md:text-2xl font-black tracking-tight text-white">
+                JASTIP <span class="text-tombol font-semibold">Layanan Akademik</span>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row items-center gap-6 w-full sm:w-auto">
+                <nav class="flex gap-6 font-bold text-sm md:text-base text-tulisan">
+                    <a href="index.html" class="hover:text-tombol transition-colors">Home</a>
+                    <a href="layanan.html" class="hover:text-tombol transition-colors">Layanan</a>
+                    <a href="Alat_tulis.html" class="hover:text-tombol transition-colors">ATK</a>
+                </nav>
+                <a href="layanan_selengkapnya.html" class="w-full sm:w-auto text-center bg-transparent text-tombol font-bold px-5 py-2 rounded-lg border-2 border-tombol hover:bg-tombol hover:text-navBg transition-all duration-300 shadow-sm text-sm uppercase tracking-wider">
+                    Pesan Sekarang
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-5xl mx-auto px-4 md:px-8 py-8 w-full space-y-12">
+        
+        <div class="flex items-center space-x-2">
+            <a href="layanan.html" class="text-white hover:text-tombol font-bold flex items-center gap-2 transition-colors text-base md:text-lg uppercase tracking-wider">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                Penjelasan Selengkapnya
+            </a>
+        </div>
+
+        <section class="bg-kontainer rounded-2xl border-2 border-gray-700/30 p-6 md:p-8 shadow-xl space-y-6 hover:border-tombol/40 transition-all duration-300">
+            <div class="inline-block bg-gray-800 text-white font-black px-4 py-2 rounded-xl text-xs md:text-sm tracking-wider uppercase border border-gray-700">
+                Jastip Jilid Skripsi
+            </div>
+
+            <div class="bg-navBg p-5 rounded-xl border-l-4 border-tombol shadow-inner">
+                <p class="text-sm md:text-base italic font-semibold text-white/90 leading-relaxed">
+                    "Jangan buang waktu antre jilid! Titipkan pada kami, Tinggal kirim dokumen langsung di proses, hasil kuat, elegan, dan siap bikin dosen terkesan."
+                </p>
+            </div>
+
+	    <ul class="space-y-2 text-xs md:text-sm text-tulisan/80 pl-2 border-l-2 border-tombol/40">
+                <li class="flex items-start gap-2">
+                    <span class="text-tombol font-bold">•</span>
+                    <span><strong class="text-white">Lengkap & Terbaru</strong> – Koleksi alat tulis kekinian dan fungsional.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-tombol font-bold">•</span>
+                    <span><strong class="text-white">Harga Hemat</strong> – Lebih murah dibanding beli langsung di toko besar.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-tombol font-bold">•</span>
+                    <span><strong class="text-white">Praktis & Cepat</strong> – Tinggal pesan, kami yang belanja dan kirim.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-tombol font-bold">•</span>
+                    <span><strong class="text-white">Hemat</strong> – Bisa request merek, warna, atau jumlah sesuai kebutuhan.</span>
+                </li>
+            </ul>
+
+	    <div class="bg-red-500/10 border border-tombol/20 text-tombol text-xs md:text-sm font-bold py-2 px-4 rounded-lg inline-block animate-pulse">
+                Yok buruan di pesan, lagi ada PROMO ni !!!....
+            </div>
+
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                <div class="w-full h-48 bg-navBg/60 rounded-xl border border-gray-700 flex flex-col items-center justify-center text-gray-500 text-sm font-bold">
+                    <img src="jilidskripsi.webp" alt="Jastip Jilid Skripsi" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover rounded-xl">
+                    <div class="hidden flex-col items-center gap-2">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        <span>FOTO</span>
+                    </div>
+                </div>
+
+                <div class="bg-navBg/40 border border-gray-700 rounded-xl overflow-hidden shadow-md">
+                    <div class="bg-gray-800 text-center font-bold py-2.5 text-xs uppercase tracking-wider text-white border-b border-gray-700">
+                        Ketentuan
+                    </div>
+                    <div class="p-4 text-xs md:text-sm space-y-2.5 font-medium">
+                        <div class="flex justify-between border-b border-gray-800 pb-1.5">
+                            <span class="text-tulisan/60 capitalize">harga</span>
+                            <span class="text-white font-semibold">Rp 1000 / 4 lembar</span>
+                        </div>
+                        <div class="flex justify-between border-b border-gray-800 pb-1.5">
+                            <span class="text-tulisan/60 capitalize">Jasa antar</span>
+                            <span class="text-white font-semibold">20% dari total belanja</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-tulisan/60 capitalize">estimasi</span>
+                            <span class="text-white font-semibold">1 - 2 jam</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-2 flex justify-center">
+                <a href="pesan_jilidskripsi.html" class="w-full sm:w-1/2 text-center bg-tombol text-navBg font-black py-3 rounded-xl shadow-md hover:bg-opacity-90 transition-opacity text-sm tracking-wide uppercase">
+                    Pesan
+                </a>
+            </div>
+        </section>
+
+        <section class="bg-kontainer rounded-2xl border-2 border-gray-700/30 p-6 md:p-8 shadow-xl space-y-6 hover:border-tombol/40 transition-all duration-300">
+            <div class="inline-block bg-gray-800 text-white font-black px-4 py-2 rounded-xl text-xs md:text-sm tracking-wider uppercase border border-gray-700">
+                Jastip Print
+            </div>
+
+	    <div class="bg-navBg p-5 rounded-xl border-l-4 border-tombol shadow-inner">
+                <p class="text-sm md:text-base italic font-semibold text-white/90 leading-relaxed">
+                "Dengan layanan Jasa Titip Print, Anda cukup kirim file secara online, kami yang urus proses cetak hingga siap diantar."
+            </p>
+            </div>
+
+            <ul class="space-y-2 text-xs md:text-sm text-tulisan/80 pl-2 border-l-2 border-tombol/40">
+                <li class="flex items-start gap-2">
+                    <span class="text-tombol font-bold">•</span>
+                    <span><strong class="text-white">Praktis</strong> – Kirim file dari rumah atau kantor, tanpa perlu antre.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-tombol font-bold">•</span>
+                    <span><strong class="text-white">Cepat</strong> – Proses cetak dan kirim dalam waktu singkat.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-tombol font-bold">•</span>
+                    <span><strong class="text-white">Hemat</strong> – Harga terjangkau dengan kualitas cetak terbaik.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-tombol font-bold">•</span>
+                    <span><strong class="text-white">Hemat</strong> – Bisa cetak dokumen, foto, brosur, hingga desain custom.</span>
+                </li>
+            </ul>
+
+	    <div class="bg-red-500/10 border border-tombol/20 text-tombol text-xs md:text-sm font-bold py-2 px-4 rounded-lg inline-block animate-pulse">
+                Yok buruan di pesan, lagi ada PROMO ni !!!....
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                <div class="w-full h-48 bg-navBg/60 rounded-xl border border-gray-700 flex flex-col items-center justify-center text-gray-500 text-sm font-bold">
+                    <img src="jastip_print.avif" alt="Jastip Print" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover rounded-xl">
+                    <div class="hidden flex-col items-center gap-2">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        <span>FOTO</span>
+                    </div>
+                </div>
+
+                <div class="bg-navBg/40 border border-gray-700 rounded-xl overflow-hidden shadow-md">
+                    <div class="bg-gray-800 text-center font-bold py-2.5 text-xs uppercase tracking-wider text-white border-b border-gray-700">
+                        Ketentuan
+                    </div>
+                    <div class="p-4 text-xs md:text-sm space-y-2.5 font-medium">
+                        <div class="flex justify-between border-b border-gray-800 pb-1.5">
+                            <span class="text-tulisan/60 capitalize">harga</span>
+                            <span class="text-white font-semibold">Rp 1000 / 5 lembar</span>
+                        </div>
+                        <div class="flex justify-between border-b border-gray-800 pb-1.5">
+                            <span class="text-tulisan/60 capitalize">Jasa antar</span>
+                            <span class="text-white font-semibold">20% dari total belanja</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-tulisan/60 capitalize">estimasi</span>
+                            <span class="text-white font-semibold">1 - 2 jam</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-2 flex justify-center">
+                <a href="pesan_print.html" class="w-full sm:w-1/2 text-center bg-tombol text-navBg font-black py-3 rounded-xl shadow-md hover:bg-opacity-90 transition-opacity text-sm tracking-wide uppercase">
+                    Pesan
+                </a>
+            </div>
+        </section>
+
+        <section class="bg-kontainer rounded-2xl border-2 border-gray-700/30 p-6 md:p-8 shadow-xl space-y-6 hover:border-tombol/40 transition-all duration-300">
+            <div class="inline-block bg-gray-800 text-white font-black px-4 py-2 rounded-xl text-xs md:text-sm tracking-wider uppercase border border-gray-700">
+                Jastip Alat Tulis
+            </div>
+
+	    <div class="bg-navBg p-5 rounded-xl border-l-4 border-tombol shadow-inner">
+                <p class="text-sm md:text-base italic font-semibold text-white/90 leading-relaxed">
+                "Ingin alat tulis berkualitas tanpa repot keluar rumah? Kami hadir dengan layanan Jasa Titip (Jastip) Alat Tulis yang memudahkan Anda mendapatkan semua kebutuhan ATK, mulai dari pulpen, buku catatan, map, hingga perlengkapan kantor dan sekolah."
+            </p>
+            </div>
+
+            <ul class="space-y-2 text-xs md:text-sm text-tulisan/80 pl-2 border-l-2 border-tombol/40">
+                <li class="flex items-start gap-2">
+                    <span class="text-tombol font-bold">•</span>
+                    <span><strong class="text-white">Lengkap & Terbaru</strong> – Koleksi alat tulis kekinian dan fungsional.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-tombol font-bold">•</span>
+                    <span><strong class="text-white">Harga Hemat</strong> – Lebih murah dibanding beli langsung di toko besar.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-tombol font-bold">•</span>
+                    <span><strong class="text-white">Praktis & Cepat</strong> – Tinggal pesan, kami yang belanja dan kirim.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-tombol font-bold">•</span>
+                    <span><strong class="text-white">Hemat</strong> – Bisa request merek, warna, atau jumlah sesuai kebutuhan.</span>
+                </li>
+            </ul>
+		
+ 	    <div class="bg-red-500/10 border border-tombol/20 text-tombol text-xs md:text-sm font-bold py-2 px-4 rounded-lg inline-block animate-pulse">
+                Yok buruan di pesan, lagi ada PROMO ni !!!....
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                <div class="w-full h-48 bg-navBg/60 rounded-xl border border-gray-700 flex flex-col items-center justify-center text-gray-500 text-sm font-bold">
+                    <img src="atk (2).jpg" alt="Jastip ATK" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover rounded-xl">
+                    <div class="hidden flex-col items-center gap-2">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        <span>FOTO</span>
+                    </div>
+                </div>
+
+                <div class="bg-navBg/40 border border-gray-700 rounded-xl overflow-hidden shadow-md">
+                    <div class="bg-gray-800 text-center font-bold py-2.5 text-xs uppercase tracking-wider text-white border-b border-gray-700">
+                        Ketentuan
+                    </div>
+                    <div class="p-4 text-xs md:text-sm space-y-2.5 font-medium">
+                        <div class="flex justify-between border-b border-gray-800 pb-1.5">
+                            <span class="text-tulisan/60 capitalize">harga</span>
+                            <span class="text-white font-semibold">Sesuai pesanan</span>
+                        </div>
+                        <div class="flex justify-between border-b border-gray-800 pb-1.5">
+                            <span class="text-tulisan/60 capitalize">Jasa antar</span>
+                            <span class="text-white font-semibold">20% dari total belanja</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-tulisan/60 capitalize">estimasi</span>
+                            <span class="text-white font-semibold">1 - 2 jam</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-2 flex justify-center">
+                <a href="atk_selengkapnya.html" class="w-full sm:w-1/2 text-center bg-tombol text-navBg font-black py-3 rounded-xl shadow-md hover:bg-opacity-90 transition-opacity text-sm tracking-wide uppercase">
+                    Pesan
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-6 text-xs font-semibold bg-kontainer text-tulisan/40 border-t border-gray-800 mt-12">
+        &copy; 2026 JASTIP Layanan Akademik.
+    </footer>
+
+</body>
+</html>

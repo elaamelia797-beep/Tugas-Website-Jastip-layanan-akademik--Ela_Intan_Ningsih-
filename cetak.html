@@ -1,0 +1,43 @@
+<html>
+
+<style>
+    /* Mode Pencetakan Kustom */
+    @media print {
+        /* 1. Sembunyikan elemen yang tidak perlu dicetak */
+        header, footer, .no-print {
+            display: none !important;
+        }
+
+        /* 2. Ubah warna latar belakang body menjadi putih */
+        body {
+            background-color: white !important;
+            color: black !important;
+        }
+
+        /* 3. Atur kotak manifest/nota agar menyesuaikan printer */
+        .print-card {
+            border: 2px solid #000 !important; /* Beri garis tepi hitam tegas */
+            background-color: white !important;
+            color: black !important;
+            box-shadow: none !important; /* Hapus efek bayangan */
+            width: 100% !important;
+        }
+
+        /* 4. Pastikan semua teks berwarna hitam agar jelas di kertas */
+        .print-text {
+            color: black !important;
+        }
+    }
+</style>
+
+<div class="print-card">
+    <h2 class="print-text">Status Pemesanan</h2>
+    <p class="print-text">Nama: Sinta Rahayu</p>
+    <p class="print-text">Total: Rp 48.000</p>
+</div>
+
+<div class="no-print">
+    <button type="button" onclick="window.print()">Cetak Sekarang</button>
+</div>
+
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JASTIP Layanan Academic - Form Pemesanan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navBg: '#1C1E26',       /* Midnight Space (Navbar) */
+                        bgKustom: '#1C1E26',    /* Midnight Space (Latar Belakang) */
+                        tombol: '#FF4B3E',      /* Coral Neon Red (Aksen & Tombol) */
+                        tulisan: '#E6E6E6',     /* Light Slate White (Teks Utama) */
+                        kontainer: '#262936',   /* Slate Dark (Box Konten / Card) */
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+    </style>
+</head>
+<body class="bg-bgKustom min-h-screen text-tulisan flex flex-col justify-between scroll-smooth">
+
+    <header class="bg-navBg px-4 md:px-12 py-4 shadow-md sticky top-0 z-50 border-b border-kontainer">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="text-xl md:text-2xl font-black tracking-tight text-white">
+                JASTIP <span class="text-tombol font-semibold">Layanan Akademik</span>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row items-center gap-6 w-full sm:w-auto">
+                <nav class="flex gap-6 font-bold text-sm md:text-base text-tulisan">
+                    <a href="index.html" class="hover:text-tombol transition-colors">Home</a>
+                    <a href="layanan.html" class="hover:text-tombol transition-colors">Layanan</a>
+                    <a href="atk.html" class="hover:text-tombol transition-colors">ATK</a>
+                </nav>
+                <a href="layanan_selengkapnya.html" class="w-full sm:w-auto text-center bg-transparent text-tombol font-bold px-5 py-2 rounded-lg border-2 border-tombol hover:bg-tombol hover:text-navBg transition-all duration-300 shadow-sm text-sm uppercase tracking-wider">
+                    Pesan Sekarang
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-4xl mx-auto px-4 md:px-12 py-12 w-full">
+        
+        <div class="bg-kontainer rounded-2xl p-6 md:p-10 shadow-2xl border border-gray-700/30">
+            
+            <div class="text-center mb-10">
+                <h3 class="text-4xl md:text-2xl font-semibold text-white tracking-tight uppercase border-b-4 border-tombol inline-block pb-2">
+                    Form Pemesanan Jastip Print
+                </h3>
+            </div>
+
+	    <form id="formPemesanan" action="ringkasan_pesanan_print.html" method="GET" class="space-y-6" onsubmit="simpanDataPesanan(event)">                
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-center">
+                    <label for="nama" class="md:col-span-4 text-sm md:text-base font-bold text-white/90">Nama Lengkap :</label>
+                    <div class="md:col-span-8">
+                        <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda" required
+                               class="w-full bg-navBg border-2 border-gray-700/50 rounded-xl px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-tombol transition-colors text-sm md:text-base">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-center">
+                    <label for="whatsapp" class="md:col-span-4 text-sm md:text-base font-bold text-white/90">No Hp / Wa :</label>
+                    <div class="md:col-span-8">
+                        <input type="tel" id="whatsapp" name="whatsapp" placeholder="Contoh: 081234567890" required
+                               class="w-full bg-navBg border-2 border-gray-700/50 rounded-xl px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-tombol transition-colors text-sm md:text-base">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-start">
+                    <label for="alamat" class="md:col-span-4 text-sm md:text-base font-bold text-white/90 pt-2">Alamat pengiriman :</label>
+                    <div class="md:col-span-8">
+                        <textarea id="alamat" name="alamat" rows="2" placeholder="Masukkan alamat lengkap pengiriman" required
+                                  class="w-full bg-navBg border-2 border-gray-700/50 rounded-xl px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-tombol transition-colors text-sm md:text-base resize-none"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-center">
+                    <label for="file_upload" class="md:col-span-4 text-sm md:text-base font-bold text-white/90">upload file (PDF) :</label>
+                    <div class="md:col-span-8">
+                        <input type="file" id="file_upload" name="file_upload" accept=".pdf" required
+                               class="w-full bg-navBg border-2 border-gray-700/50 rounded-xl px-4 py-2 text-white text-sm file:mr-4 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-gray-700 file:text-white hover:file:bg-gray-600 cursor-pointer">
+                        <p id="file_status" class="text-xs text-gray-400 mt-1 pl-1"></p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-center">
+                    <label for="halaman" class="md:col-span-4 text-sm md:text-base font-bold text-white/90">jumlah halaman :</label>
+                    <div class="md:col-span-8">
+                        <input type="number" id="halaman" name="halaman" min="1" placeholder="Akan terisi otomatis setelah file diupload" readonly required
+                               class="w-full bg-gray-800/40 border-2 border-gray-700/30 rounded-xl px-4 py-2.5 text-gray-400 cursor-not-allowed text-sm md:text-base font-bold">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-center">
+                    <label for="hitung" class="md:col-span-4 text-sm md:text-base font-bold text-white/90">hitung harga :</label>
+                    <div class="md:col-span-8">
+                        <input type="text" id="hitung" name="hitung" placeholder="Sistem perhitungan otomatis" readonly required
+                               class="w-full bg-gray-800/40 border-2 border-gray-700/30 rounded-xl px-4 py-2.5 text-gray-400 cursor-not-allowed text-sm md:text-base">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-center">
+                    <label for="total" class="md:col-span-4 text-sm md:text-base font-bold text-white/90">Total harga :</label>
+                    <div class="md:col-span-8">
+                        <input type="text" id="total" name="total" placeholder="Rp 0" readonly required
+                               class="w-full bg-gray-800/60 border-2 border-gray-700/40 rounded-xl px-4 py-2.5 text-tombol font-bold cursor-not-allowed text-sm md:text-base shadow-inner">
+                    </div>
+                </div>
+
+		<div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-center">
+                    <label for="warna_depan" class="md:col-span-4 text-sm md:text-base font-bold text-white/90"> Warna depan transparan :</label>
+                    <div class="md:col-span-8 relative">
+                        <select id="warna_depan" name="warna_depan" required
+                                class="w-full bg-navBg border-2 border-gray-700/50 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-tombol transition-colors text-sm md:text-base cursor-pointer pr-10">
+                            <option value="" disabled selected class="text-gray-500"> Pilih Warna depan transparan Anda </option>
+                            <option value="biru_muda"> Biru muda </option>
+			    <option value="biru_tua"> Biru tua </option>
+                            <option value="merah"> Merah </option>
+			    <option value="kuning"> Kuning </option>
+			    <option value="oren"> Oren </option>
+			    <option value="hitam"> Hitam </option>
+			    <option value="ungu"> Ungu </option>
+			    <option value="merah_muda"> Merah muda </option>
+                            <option value="hijau"> Hijau </option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400 border-l border-gray-700/50">
+                            <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+		<div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-center">
+                    <label for="warna_belakang" class="md:col-span-4 text-sm md:text-base font-bold text-white/90"> warna belakang :</label>
+                    <div class="md:col-span-8 relative">
+                        <select id="warna_belakang" name="warna_belakang" required
+                                class="w-full bg-navBg border-2 border-gray-700/50 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-tombol transition-colors text-sm md:text-base cursor-pointer pr-10">
+                            <option value="" disabled selected class="text-gray-500"> Pilih Warna belakang Anda </option>
+                            <option value="biru_muda"> Biru muda </option>
+			    <option value="biru_tua"> Biru tua </option>
+                            <option value="merah"> Merah </option>
+			    <option value="kuning"> Kuning </option>
+			    <option value="oren"> Oren </option>
+			    <option value="hitam"> Hitam </option>
+			    <option value="ungu"> Ungu </option>
+			    <option value="merah_muda"> Merah muda </option>
+                            <option value="hijau"> Hijau </option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400 border-l border-gray-700/50">
+                            <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-center">
+                    <label for="pembayaran" class="md:col-span-4 text-sm md:text-base font-bold text-white/90">metode pembayaran :</label>
+                    <div class="md:col-span-8 relative">
+                        <select id="pembayaran" name="pembayaran" required
+                                class="w-full bg-navBg border-2 border-gray-700/50 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-tombol transition-colors text-sm md:text-base cursor-pointer pr-10">
+                            <option value="" disabled selected class="text-gray-500">Pilih Metode Pembayaran</option>
+                            <option value="transfer">Transfer Bank (Mandiri/BRI/BNI)</option>
+                            <option value="ewallet">E-Wallet (Dana/OVO/Gopay)</option>
+                            <option value="cod">Cash on Delivery (COD)</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400 border-l border-gray-700/50">
+                            <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-start">
+                    <label for="catatan" class="md:col-span-4 text-sm md:text-base font-bold text-white/90 pt-2">catatan :</label>
+                    <div class="md:col-span-8">
+                        <textarea id="catatan" name="catatan" rows="3" placeholder="Tambahkan instruksi khusus di sini (misal: warna cover, jilid rangkap, dll)" 
+                                  class="w-full bg-navBg border-2 border-gray-700/50 rounded-xl px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-tombol transition-colors text-sm md:text-base resize-none"></textarea>
+                    </div>
+                </div>
+
+                <div class="pt-6 flex justify-center">
+                    <button type="submit" 
+                            class="w-full sm:w-64 bg-tombol text-navBg font-black py-3.5 px-8 rounded-xl border-2 border-tombol hover:bg-transparent hover:text-tombol transition-all duration-300 shadow-lg text-base uppercase tracking-wide">
+                        Pesan
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+    </main>
+
+    <footer class="text-center py-6 text-xs font-semibold bg-kontainer text-tulisan/40 border-t border-gray-800">
+        &copy; 2026 JASTIP Layanan Akademik.
+    </footer>
+
+	
+	<script>
+        // Konfigurasi Worker untuk PDF.js
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
+
+        const fileInput = document.getElementById('file_upload');
+        const halamanInput = document.getElementById('halaman');
+        const statusText = document.getElementById('file_status');
+        const hitungInput = document.getElementById('hitung');
+        const totalInput = document.getElementById('total');
+
+        // Event saat pengguna memilih file
+        fileInput.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            
+            if (file && file.type === "application/pdf") {
+                statusText.innerText = "Sedang membaca file...";
+                statusText.className = "text-xs text-yellow-400 mt-1 pl-1";
+
+                const fileReader = new FileReader();  
+                fileReader.onload = function() {
+                    const typedarray = new Uint8Array(this.result);
+                    
+                    // Membaca dokumen PDF menggunakan PDF.js
+                    pdfjsLib.getDocument(typedarray).promise.then(function(pdf) {
+                        // MENDAPATKAN JUMLAH HALAMAN
+                        const jumlahHalaman = pdf.numPages;
+                        
+                        // Isi nilai jumlah halaman ke dalam input form
+                        halamanInput.value = jumlahHalaman;
+                        
+                        statusText.innerText = `Berhasil! Terdeteksi ${jumlahHalaman} halaman.`;
+                        statusText.className = "text-xs text-green-400 mt-1 pl-1";
+                        
+                        // Jalankan kalkulasi harga otomatis setelah halaman terisi
+                        hitungTotalHarga();
+                    }).catch(function(error) {
+                        console.error(error);
+                        statusText.innerText = "Gagal membaca halaman PDF.";
+                        statusText.className = "text-xs text-red-400 mt-1 pl-1";
+                    });
+                };
+                fileReader.readAsArrayBuffer(file);
+            } else {
+                statusText.innerText = "Mohon unggah file format PDF.";
+                statusText.className = "text-xs text-red-400 mt-1 pl-1";
+                halamanInput.value = '';
+                hitungTotalHarga();
+            }
+        });
+
+        // Fungsi Hitung Total Harga Otomatis (Sudah diperbaiki tanpa id 'layanan')
+        function hitungTotalHarga() {
+            const jmlHalaman = parseInt(halamanInput.value) || 0;
+            
+            if (jmlHalaman > 0) {
+                // Formula: Rp 250 / halaman
+                const hargaCetak = jmlHalaman * 250; 
+                // Tambahan jasa antar 20%
+                const jasaAntar = hargaCetak * 0.2;
+                const total = hargaCetak + jasaAntar;
+
+                hitungInput.value = `Rp ${hargaCetak.toLocaleString('id-ID')} (Cetak) + Rp ${jasaAntar.toLocaleString('id-ID')} (Jasa Antar 20%)`;
+                totalInput.value = `Rp ${total.toLocaleString('id-ID')}`;
+            } else {
+                hitungInput.value = 'Sistem perhitungan otomatis';
+                totalInput.value = 'Rp 0';
+            }
+        }
+
+	// Letakkan fungsi ini di bagian paling bawah dalam tag <script> form pemesanan Anda
+function simpanDataPesanan(event) {
+    event.preventDefault(); // Mencegah submit bawaan untuk memproses data dulu
+
+    // Mengambil nama file saja
+    const fileInput = document.getElementById('file_upload');
+    const namaFile = fileInput.files[0] ? fileInput.files[0].name : 'Tidak ada file';
+
+    // Ambil teks rapi dari select metode pembayaran
+    const pembayaranSelect = document.getElementById('pembayaran');
+    const textPembayaran = pembayaranSelect.options[pembayaranSelect.selectedIndex].text;
+
+    // PERBAIKAN: Ambil teks rapi dari pilihan warna depan
+    const warnaDepanSelect = document.getElementById('warna_depan');
+    const textwarna_depan = warnaDepanSelect.options[warnaDepanSelect.selectedIndex].text;
+
+    // PERBAIKAN: Ambil teks rapi dari pilihan warna belakang
+    const warnaBelakangSelect = document.getElementById('warna_belakang');
+    const textwarna_belakang = warnaBelakangSelect.options[warnaBelakangSelect.selectedIndex].text;
+
+    // Simpan semua data ke LocalStorage
+    localStorage.setItem('jastip_nama', document.getElementById('nama').value);
+    localStorage.setItem('jastip_whatsapp', document.getElementById('whatsapp').value);
+    localStorage.setItem('jastip_alamat', document.getElementById('alamat').value);
+    localStorage.setItem('jastip_nama_file', namaFile);
+    localStorage.setItem('jastip_halaman', document.getElementById('halaman').value);
+    localStorage.setItem('jastip_hitung', document.getElementById('hitung').value);
+    localStorage.setItem('jastip_total', document.getElementById('total').value);
+    localStorage.setItem('jastip_pembayaran', textPembayaran);
+    localStorage.setItem('jastip_warna_depan', textwarna_depan); // Sekarang variabel ini sudah aman digunakan
+    localStorage.setItem('jastip_warna_belakang', textwarna_belakang); // Sekarang variabel ini sudah aman digunakan
+    localStorage.setItem('jastip_catatan', document.getElementById('catatan').value || '-');
+
+    // Setelah data disimpan, pindah ke halaman ringkasan pesanan
+    window.location.href = "ringkasan_pesanan_print.html";
+}
+    </script>
+
+    
+</body>
+</html>

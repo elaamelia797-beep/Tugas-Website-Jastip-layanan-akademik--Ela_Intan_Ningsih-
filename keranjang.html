@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JASTIP Layanan Akademik - Keranjang Belanja</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navBg: '#1C1E26',
+                        bgKustom: '#1C1E26',
+                        tombol: '#FF4B3E',
+                        tulisan: '#E6E6E6',
+                        kontainer: '#262936',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-bgKustom min-h-screen text-tulisan flex flex-col justify-between scroll-smooth">
+
+    <header class="bg-navBg px-4 md:px-12 py-4 shadow-md sticky top-0 z-50 border-b border-kontainer">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="text-xl md:text-2xl font-black tracking-tight text-white">
+                JASTIP <span class="text-tombol font-semibold">Layanan Akademik</span>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center gap-6 w-full sm:w-auto">
+                <nav class="flex gap-6 font-bold text-sm md:text-base text-tulisan">
+                    <a href="index.html" class="hover:text-tombol transition-colors">Home</a>
+                    <a href="layanan.html" class="hover:text-tombol transition-colors">Layanan</a>
+                    <a href="atk_selengkapnya.html" class="hover:text-tombol transition-colors">ATK</a>
+                    <a href="keranjang.html" class="text-tombol flex items-center gap-1">
+                        Keranjang <span id="badgeKeranjang" class="bg-tombol text-white text-[10px] px-1.5 py-0.5 rounded-full hidden">0</span>
+                    </a>
+                </nav>
+                <a href="layanan_selengkapnya.html" class="w-full sm:w-auto text-center bg-transparent text-tombol font-bold px-5 py-2 rounded-lg border-2 border-tombol hover:bg-tombol hover:text-navBg transition-all duration-300 shadow-sm text-sm uppercase tracking-wider">
+                    Pesan Sekarang
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 md:px-12 py-12 w-full grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="lg:col-span-2 space-y-6">
+            <h1 class="text-2xl md:text-3xl font-black text-white tracking-tight uppercase border-b-4 border-tombol inline-block pb-1 mb-2">
+                Keranjang Belanja Anda
+            </h1>
+            
+            <div id="wrapperKeranjang" class="space-y-4">
+            </div>
+
+            <!-- Tempat Menampilkan Total Belanja secara Keseluruhan -->
+            <div id="wrapperTotal" class="bg-kontainer p-4 rounded-2xl border-2 border-tombol/40 flex justify-between items-center hidden">
+                <span class="text-lg font-black text-white uppercase tracking-wider">Total Keseluruhan:</span>
+                <span id="grandTotal" class="text-xl font-black text-tombol">Rp 0</span>
+            </div>
+        </div>
+
+        <div class="bg-kontainer p-6 rounded-2xl border-2 border-gray-700/40 h-fit space-y-4">
+            <h2 class="text-lg font-black text-white uppercase tracking-wider pb-2 border-b border-gray-700/60">
+                Formulir Pemesanan
+            </h2>
+            
+            <form id="formPemesanan" onsubmit="prosesCheckout(event)" class="space-y-4 text-sm">
+                <div>
+    <label class="block font-bold text-gray-400 uppercase tracking-wide text-xs mb-1">Nama Lengkap</label>
+    <input type="text" id="namaPemesan" required placeholder="Contoh: Lina Herlina" class="w-full bg-navBg border border-gray-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-tombol">
+</div>
+<div>
+    <label class="block font-bold text-gray-400 uppercase tracking-wide text-xs mb-1">Nomor WhatsApp</label>
+    <input type="tel" id="waPemesan" required placeholder="Contoh: 081234567xxx" class="w-full bg-navBg border border-gray-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-tombol">
+</div>
+
+                <button type="submit" class="w-full bg-tombol text-navBg font-black py-3 rounded-xl uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300 shadow-md">
+    Kirim Pesanan (Kirim ke WA / Proses)
+</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="text-center py-6 text-xs font-semibold bg-kontainer text-tulisan/40 border-t border-gray-800">
+        &copy; 2026 JASTIP Layanan Akademik.
+    </footer>
+
+    <script>
+        let keranjang = JSON.parse(localStorage.getItem('jastip_keranjang')) || [];
+
+        // Fungsi Helper untuk merubah angka menjadi format Rupiah
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(angka);
+        }
+
+        function renderKeranjang() {
+            const wrapper = document.getElementById('wrapperKeranjang');
+            const wrapperTotal = document.getElementById('wrapperTotal');
+            const grandTotalDisplay = document.getElementById('grandTotal');
+            const textareaForm = document.getElementById('detailPesananForm');
+            const badge = document.getElementById('badgeKeranjang');
+            
+            // Render Badge Counter
+            const totalItem = keranjang.reduce((sum, item) => sum + item.jumlah, 0);
+            if(totalItem > 0) {
+                badge.textContent = totalItem;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            if(keranjang.length === 0) {
+                wrapper.innerHTML = `
+                    <div class="p-8 text-center bg-kontainer rounded-2xl border border-dashed border-gray-700">
+                        <p class="text-gray-400 italic font-semibold">Keranjang belanja Anda masih kosong.</p>
+                        <a href="atk_selengkapnya.html" class="inline-block mt-4 text-xs font-bold bg-tombol text-navBg px-4 py-2 rounded-lg uppercase tracking-wide hover:bg-white transition-colors">Belanja Sekarang</a>
+                    </div>
+                `;
+                wrapperTotal.classList.add('hidden');
+                textareaForm.value = "";
+                return;
+            }
+
+            // Tampilkan list item belanja di sisi kiri
+            let htmlContent = "";
+            let textFormContent = "DAFTAR PESANAN ATK:\n";
+            let totalBelanjaKeseluruhan = 0;
+
+            keranjang.forEach((item, index) => {
+                // Antisipasi jika data harga lupa dimasukkan di halaman katalog produk (default: Rp 0)
+                const hargaSatuan = item.harga || 0; 
+                const subTotalItem = hargaSatuan * item.jumlah;
+                totalBelanjaKeseluruhan += subTotalItem;
+
+                htmlContent += `
+                    <div class="bg-kontainer p-4 rounded-2xl border border-gray-700/40 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div>
+                            <h3 class="font-bold text-white text-sm md:text-base">${item.nama}</h3>
+                            <p class="text-xs text-gray-400 mt-1">
+                                Harga: <span class="text-white">${formatRupiah(hargaSatuan)}</span> / pcs
+                            </p>
+                            <p class="text-xs text-gray-400 mt-0.5">
+                                Jumlah: <span class="text-white font-semibold">${item.jumlah} pcs</span> 
+                                <span class="text-tombol font-bold ml-2">(${formatRupiah(subTotalItem)})</span>
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2 self-end sm:self-center">
+                            <button onclick="ubahJumlah(${index}, -1)" class="bg-navBg hover:bg-gray-700 text-white font-bold w-8 h-8 rounded-lg text-sm transition-colors">-</button>
+                            <button onclick="ubahJumlah(${index}, 1)" class="bg-navBg hover:bg-gray-700 text-white font-bold w-8 h-8 rounded-lg text-sm transition-colors">+</button>
+                            <button onclick="hapusItem(${index})" class="text-tombol hover:text-white text-xs font-bold ml-2 transition-colors">Hapus</button>
+                        </div>
+                    </div>
+                `;
+                textFormContent += `- ${item.nama} (${item.jumlah} Pcs) x ${formatRupiah(hargaSatuan)} = ${formatRupiah(subTotalItem)}\n`;
+            });
+
+            // Update Tampilan DOM
+            wrapper.innerHTML = htmlContent;
+            
+            wrapperTotal.classList.remove('hidden');
+            grandTotalDisplay.textContent = formatRupiah(totalBelanjaKeseluruhan);
+
+            textFormContent += `\TOTAL YANG HARUS DIBAYAR: ${formatRupiah(totalBelanjaKeseluruhan)}`;
+            textareaForm.value = textFormContent; 
+        }
+
+        function ubahJumlah(index, perubahan) {
+            keranjang[index].jumlah += perubahan;
+            if(keranjang[index].jumlah <= 0) {
+                keranjang.splice(index, 1);
+            }
+            localStorage.setItem('jastip_keranjang', JSON.stringify(keranjang));
+            renderKeranjang();
+        }
+
+        function hapusItem(index) {
+            keranjang[index].jumlah = 0; // Reset ke 0 sebelum dihapus
+            keranjang.splice(index, 1);
+            localStorage.setItem('jastip_keranjang', JSON.stringify(keranjang));
+            renderKeranjang();
+        }
+
+        // --- FUNGSI YANG DIPERBARUI ---
+        function prosesCheckout(e) {
+    e.preventDefault(); // Mencegah form dari 'submit' default
+
+    // 1. Validasi Keranjang
+    if(keranjang.length === 0){
+        alert("Keranjang masih kosong, tidak dapat memproses pesanan.");
+        return;
+    }
+
+    // 2. Ambil nilai input dari form
+    const nama = document.getElementById('namaPemesan').value;
+    const whatsapp = document.getElementById('waPemesan').value;
+
+    // 3. Simpan data identitas ke LocalStorage
+    localStorage.setItem('jastip_nama', nama);
+    localStorage.setItem('jastip_whatsapp', whatsapp);
+    localStorage.setItem('jastip_pembayaran', 'Cash / Transfer via WA'); // Default jika belum ada opsi select
+    localStorage.setItem('jastip_catatan', '-');
+
+    // 4. Tampilkan Konfirmasi & Redirect
+    const konfirmasi = confirm("Apakah Anda yakin ingin memproses pesanan ini?");
+    if (!konfirmasi) return;
+
+    alert("Pesanan Anda berhasil dikonfirmasi!");
+    window.location.href = "ringkasan_pesanan_atk.html";
+}
+        // ------------------------------
+
+        // Jalankan render saat halaman dimuat
+        renderKeranjang();
+    </script>
+</body>
+</html>

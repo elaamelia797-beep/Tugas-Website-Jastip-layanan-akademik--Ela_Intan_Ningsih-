@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JASTIP Layanan Akademik - Katalog Lengkap ATK</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navBg: '#1C1E26',       /* Midnight Space (Navbar) */
+                        bgKustom: '#1C1E26',    /* Midnight Space (Latar Belakang) */
+                        tombol: '#FF4B3E',      /* Coral Neon Red (Aksen & Tombol) */
+                        tulisan: '#E6E6E6',     /* Light Slate White (Teks Utama) */
+                        kontainer: '#262936',   /* Slate Dark (Box Konten / Card) */
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-bgKustom min-h-screen text-tulisan flex flex-col justify-between scroll-smooth">
+
+    <!-- NAVBAR -->
+    <header class="bg-navBg px-4 md:px-12 py-4 shadow-md sticky top-0 z-50 border-b border-kontainer">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="text-xl md:text-2xl font-black tracking-tight text-white">
+                JASTIP <span class="text-tombol font-semibold">Layanan Akademik</span>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row items-center gap-6 w-full sm:w-auto">
+                <nav class="flex gap-6 font-bold text-sm md:text-base text-tulisan">
+                    <a href="index.html" class="hover:text-tombol transition-colors">Home</a>
+                    <a href="layanan.html" class="hover:text-tombol transition-colors">Layanan</a>
+                    <a href="Alat_tulis.html" class="hover:text-tombol transition-colors text-tombol">ATK</a>
+                    <a href="keranjang.html" class="hover:text-yellow-400 transition-colors flex items-center gap-1 relative text-yellow-500">
+                        Keranjang 
+                        <span id="badgeKeranjang" class="bg-tombol text-white text-[10px] px-1.5 py-0.5 rounded-full hidden">0</span>
+                    </a>
+                </nav>
+                <a href="layanan_selengkapnya.html" class="w-full sm:w-auto text-center bg-transparent text-tombol font-bold px-5 py-2 rounded-lg border-2 border-tombol hover:bg-tombol hover:text-navBg transition-all duration-300 shadow-sm text-sm uppercase tracking-wider">
+                    Pesan Sekarang
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 md:px-12 py-12 md:py-16 w-full">
+        
+        <!-- HEADER HALAMAN -->
+        <div class="max-w-5xl mb-12 space-y-4">
+            <h1 class="text-3xl md:text-4xl font-black text-white tracking-tight uppercase border-b-4 border-tombol inline-block pb-1">
+                Berbagai Varian Alat tulis Lengkap
+            </h1>
+            <div class="bg-kontainer p-4 rounded-xl border-l-4 border-tombol shadow-sm">
+                <p class="text-sm md:text-base italic font-semibold text-white/90">
+                    "Pilihan terlengkap untuk menunjang aktivitas perkuliahan dan pengerjaan berkas akademik Anda. Cepat, praktis, dan berkualitas."
+                </p>
+            </div>
+        </div>
+
+        <!-- FORM PENCARIAN -->
+        <div class="max-w-xl mb-10">
+            <label for="pencarianAtk" class="block text-sm font-bold uppercase tracking-wider text-gray-400 mb-2">Cari Alat Tulis Anda:</label>
+            <div class="relative">
+                <input type="text" id="pencarianAtk" placeholder="Ketik nama (contoh: Pulpen, Binder, Penggaris)..." 
+                       class="w-full bg-kontainer border-2 border-gray-700 rounded-xl px-5 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-tombol transition-all duration-300">
+                <p id="pesanKosong" class="hidden text-sm text-tombol mt-3 italic font-semibold">
+                    Item yang Anda cari tidak ditemukan. Silakan coba kata kunci lain.
+                </p>
+            </div>
+        </div>
+
+        <!-- ================= KATEGORI 1: VARIAN BINDER ================= -->
+        <div class="mb-14">
+            <h2 class="text-xl md:text-2xl font-extrabold text-white uppercase tracking-wider mb-6 pb-2 border-b border-gray-700/60 flex items-center gap-2">
+                <span class="w-2 h-6 bg-tombol rounded-full"></span> Varian Binder
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Varian 1 -->
+                <div data-nama="binder transparan aesthetic" class="bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-80 hover:border-tombol transition-all duration-300 group">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-2.5 text-xs md:text-sm tracking-wide border-b border-gray-700/40 capitalize">
+                        Binder Transparan Aesthetic
+                    </div>
+                    <div class="flex-grow relative overflow-hidden bg-black/20 flex items-center justify-center">
+                        <img src="binder_transparan1.jpg" alt="binder transparan aesthetic" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden flex-col items-center text-gray-500 text-xs"><span>binder transparan aesthetic</span></div>
+                    </div>
+                    <div class="p-3 bg-gray-800/40 border-t border-gray-700/40 text-center">
+                        <p class="text-sm font-bold text-yellow-400 mb-2">Rp 15.000</p>
+                        <button onclick="bukaModalVarian('binder transparan aesthetic')" class="w-full bg-tombol text-navBg font-bold py-2 px-4 rounded-xl text-xs uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Varian 2 -->
+                <div data-nama="binder kulit premium" class="bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-80 hover:border-tombol transition-all duration-300 group">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-2.5 text-xs md:text-sm tracking-wide border-b border-gray-700/40 capitalize">
+                        Binder Kulit Premium
+                    </div>
+                    <div class="flex-grow relative overflow-hidden bg-black/20 flex items-center justify-center">
+                        <img src="binder_kulit2.jpeg" alt="binder kulit premium" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden flex-col items-center text-gray-500 text-xs"><span>Buku Tulis 58L</span></div>
+                    </div>
+                    <div class="p-3 bg-gray-800/40 border-t border-gray-700/40 text-center">
+                        <p class="text-sm font-bold text-yellow-400 mb-2">Rp 45.000</p>
+                        <button onclick="bukaModalVarian('binder kulit premium')" class="w-full bg-tombol text-navBg font-bold py-2 px-4 rounded-xl text-xs uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Varian 3 -->
+                <div data-nama="binder transparan pastel" class="bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-80 hover:border-tombol transition-all duration-300 group">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-2.5 text-xs md:text-sm tracking-wide border-b border-gray-700/40 capitalize">
+                        Binder Transparan Pastel
+                    </div>
+                    <div class="flex-grow relative overflow-hidden bg-black/20 flex items-center justify-center">
+                        <img src="binder_transparan_pastel.jpg" alt="binder transparan pastel" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden flex-col items-center text-gray-500 text-xs"><span>Binder A5 Premium</span></div>
+                    </div>
+                    <div class="p-3 bg-gray-800/40 border-t border-gray-700/40 text-center">
+                        <p class="text-sm font-bold text-yellow-400 mb-2">Rp 18.000</p>
+                        <button onclick="bukaModalVarian('binder transparan pastel')" class="w-full bg-tombol text-navBg font-bold py-2 px-4 rounded-xl text-xs uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Varian 4 -->
+                <div data-nama="binder smart ring" class="bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-80 hover:border-tombol transition-all duration-300 group">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-2.5 text-xs md:text-sm tracking-wide border-b border-gray-700/40 capitalize">
+                        Binder Smart Ring 
+                    </div>
+                    <div class="flex-grow relative overflow-hidden bg-black/20 flex items-center justify-center">
+                        <img src="binder_smart_ring.jpg" alt="binder smart ring" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden flex-col items-center text-gray-500 text-xs"><span>Binder B5 Clear</span></div>
+                    </div>
+                    <div class="p-3 bg-gray-800/40 border-t border-gray-700/40 text-center">
+                        <p class="text-sm font-bold text-yellow-400 mb-2">Rp 25.000</p>
+                        <button onclick="bukaModalVarian('binder smart ring')" class="w-full bg-tombol text-navBg font-bold py-2 px-4 rounded-xl text-xs uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+
+				<!-- Varian 5 (Tambahan Baru) -->
+                <div data-nama="binder karakter" class="bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-80 hover:border-tombol transition-all duration-300 group">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-2.5 text-xs md:text-sm tracking-wide border-b border-gray-700/40 capitalize">
+                        Binder karakter
+                    </div>
+                    <div class="flex-grow relative overflow-hidden bg-black/20 flex items-center justify-center">
+                        <img src="binder_karakter1.webp" alt="binder karakter" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden flex-col items-center text-gray-500 text-xs"><span>Notebook A6</span></div>
+                    </div>
+                    <div class="p-3 bg-gray-800/40 border-t border-gray-700/40 text-center">
+                        <p class="text-sm font-bold text-yellow-400 mb-2">Rp 22.000</p>
+                        <button onclick="bukaModalVarian('binder karakter')" class="w-full bg-tombol text-navBg font-bold py-2 px-4 rounded-xl text-xs uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+
+				<!-- Varian 6 -->
+                <div data-nama="binder kain kanvas" class="bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-80 hover:border-tombol transition-all duration-300 group">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-2.5 text-xs md:text-sm tracking-wide border-b border-gray-700/40 capitalize">
+                        Binder Kain Kanvas 
+                    </div>
+                    <div class="flex-grow relative overflow-hidden bg-black/20 flex items-center justify-center">
+                        <img src="binder_kain_kanvas.jpg" alt="binder kain kanvas" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden flex-col items-center text-gray-500 text-xs"><span>Binder B5 Clear</span></div>
+                    </div>
+                    <div class="p-3 bg-gray-800/40 border-t border-gray-700/40 text-center">
+                        <p class="text-sm font-bold text-yellow-400 mb-2">Rp 35.000</p>
+                        <button onclick="bukaModalVarian('binder kain kanvas')" class="w-full bg-tombol text-navBg font-bold py-2 px-4 rounded-xl text-xs uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+
+				<!-- Varian 7 -->
+                <div data-nama="binder holografik" class="bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-80 hover:border-tombol transition-all duration-300 group">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-2.5 text-xs md:text-sm tracking-wide border-b border-gray-700/40 capitalize">
+                        Binder Holografik 
+                    </div>
+                    <div class="flex-grow relative overflow-hidden bg-black/20 flex items-center justify-center">
+                        <img src="binder_holografik.webp" alt="binder holografik" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden flex-col items-center text-gray-500 text-xs"><span>Binder B5 Clear</span></div>
+                    </div>
+                    <div class="p-3 bg-gray-800/40 border-t border-gray-700/40 text-center">
+                        <p class="text-sm font-bold text-yellow-400 mb-2">Rp 28.000</p>
+                        <button onclick="bukaModalVarian('binder holografik')" class="w-full bg-tombol text-navBg font-bold py-2 px-4 rounded-xl text-xs uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+		<!-- ================= KATEGORI 2: VARIAN BUKU TULIS ================= -->
+        <div class="mb-14">
+            <h2 class="text-xl md:text-2xl font-extrabold text-white uppercase tracking-wider mb-6 pb-2 border-b border-gray-700/60 flex items-center gap-2">
+                <span class="w-2 h-6 bg-tombol rounded-full"></span> Varian Buku Tulis 
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Varian 1 -->
+                <div data-nama="buku tulis biasa" class="bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-80 hover:border-tombol transition-all duration-300 group">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-2.5 text-xs md:text-sm tracking-wide border-b border-gray-700/40 capitalize">
+                        Buku Tulis Biasa
+                    </div>
+                    <div class="flex-grow relative overflow-hidden bg-black/20 flex items-center justify-center">
+                        <img src="bukutulis_1.jpg" alt="buku tulis biasa" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden flex-col items-center text-gray-500 text-xs"><span>Buku Tulis 38L</span></div>
+                    </div>
+                    <div class="p-3 bg-gray-800/40 border-t border-gray-700/40 text-center">
+                        <p class="text-sm font-bold text-yellow-400 mb-2">Rp 4.500</p>
+                        <button onclick="bukaModalVarian('buku tulis biasa')" class="w-full bg-tombol text-navBg font-bold py-2 px-4 rounded-xl text-xs uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Varian 2 -->
+                <div data-nama="buku tulis campus" class="bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-80 hover:border-tombol transition-all duration-300 group">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-2.5 text-xs md:text-sm tracking-wide border-b border-gray-700/40 capitalize">
+                        Buku Tulis Campus
+                    </div>
+                    <div class="flex-grow relative overflow-hidden bg-black/20 flex items-center justify-center">
+                        <img src="bukutulis_campus.jpg" alt="buku tulis campus" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden flex-col items-center text-gray-500 text-xs"><span>Buku Tulis 58L</span></div>
+                    </div>
+                    <div class="p-3 bg-gray-800/40 border-t border-gray-700/40 text-center">
+                        <p class="text-sm font-bold text-yellow-400 mb-2">Rp 12.000</p>
+                        <button onclick="bukaModalVarian('buku tulis campus')" class="w-full bg-tombol text-navBg font-bold py-2 px-4 rounded-xl text-xs uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Varian 3 -->
+                <div data-nama="buku tulis kotak kotak" class="bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-80 hover:border-tombol transition-all duration-300 group">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-2.5 text-xs md:text-sm tracking-wide border-b border-gray-700/40 capitalize">
+                        Buku Tuis Kotak - Kotak 
+                    </div>
+                    <div class="flex-grow relative overflow-hidden bg-black/20 flex items-center justify-center">
+                        <img src="buku_tuliskotak-kotak.jpg" alt="buku tulis kotak kotak" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden flex-col items-center text-gray-500 text-xs"><span>Binder A5 Premium</span></div>
+                    </div>
+                    <div class="p-3 bg-gray-800/40 border-t border-gray-700/40 text-center">
+                        <p class="text-sm font-bold text-yellow-400 mb-2">Rp 6.000</p>
+                        <button onclick="bukaModalVarian('buku tulis kotak kotak')" class="w-full bg-tombol text-navBg font-bold py-2 px-4 rounded-xl text-xs uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Varian 4 -->
+                <div data-nama="buku tulis bergaris halus" class="bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-80 hover:border-tombol transition-all duration-300 group">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-2.5 text-xs md:text-sm tracking-wide border-b border-gray-700/40 capitalize">
+                        Buku Tulis Bergaris Halus 
+                    </div>
+                    <div class="flex-grow relative overflow-hidden bg-black/20 flex items-center justify-center">
+                        <img src="buku_tulisbergaris-garis.jpg" alt="buku tulis bergaris halus" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden flex-col items-center text-gray-500 text-xs"><span>Binder B5 Clear</span></div>
+                    </div>
+                    <div class="p-3 bg-gray-800/40 border-t border-gray-700/40 text-center">
+                        <p class="text-sm font-bold text-yellow-400 mb-2">Rp 7.500</p>
+                        <button onclick="bukaModalVarian('buku tulis bergaris halus')" class="w-full bg-tombol text-navBg font-bold py-2 px-4 rounded-xl text-xs uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- ================= KATEGORI 3: VARIAN PULPEN  ================= -->
+        <div class="mb-14">
+            <h2 class="text-xl md:text-2xl font-extrabold text-white uppercase tracking-wider mb-6 pb-2 border-b border-gray-700/60 flex items-center gap-2">
+                <span class="w-2 h-6 bg-tombol rounded-full"></span> Varian Pulpen & Pena Kantor
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Varian 1 -->
+                <div data-nama="pulpen gel" class="bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-80 hover:border-tombol transition-all duration-300 group">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-2.5 text-xs md:text-sm tracking-wide border-b border-gray-700/40 capitalize">
+                        Pulpen Gel 
+                    </div>
+                    <div class="flex-grow relative overflow-hidden bg-black/20 flex items-center justify-center">
+                        <img src="pulpen_gel.jpg" alt="pulpen gel" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden flex-col items-center text-gray-500 text-xs"><span>Pulpen Gel</span></div>
+                    </div>
+                    <div class="p-3 bg-gray-800/40 border-t border-gray-700/40 text-center">
+                        <p class="text-sm font-bold text-yellow-400 mb-2">Rp 5.000</p>
+                        <button onclick="bukaModalVarian('pulpen gel')" class="w-full bg-tombol text-navBg font-bold py-2 px-4 rounded-xl text-xs uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Varian 2 -->
+                <div data-nama="surgical pen" class="bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-80 hover:border-tombol transition-all duration-300 group">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-2.5 text-xs md:text-sm tracking-wide border-b border-gray-700/40 capitalize">
+                        Surgical Pen
+                    </div>
+                    <div class="flex-grow relative overflow-hidden bg-black/20 flex items-center justify-center">
+                        <img src="surgical_pen.webp" alt="surgical pen" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden flex-col items-center text-gray-500 text-xs"><span>Surgical pen</span></div>
+                    </div>
+                    <div class="p-3 bg-gray-800/40 border-t border-gray-700/40 text-center">
+                        <p class="text-sm font-bold text-yellow-400 mb-2">Rp 15.000</p>
+                        <button onclick="bukaModalVarian('surgical pen')" class="w-full bg-tombol text-navBg font-bold py-2 px-4 rounded-xl text-xs uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+
+				<!-- Varian 3 -->
+                <div data-nama="dip pens" class="bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-80 hover:border-tombol transition-all duration-300 group">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-2.5 text-xs md:text-sm tracking-wide border-b border-gray-700/40 capitalize">
+                        Dip Pens
+                    </div>
+                    <div class="flex-grow relative overflow-hidden bg-black/20 flex items-center justify-center">
+                        <img src="dip_pens.webp" alt="dip pens" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden flex-col items-center text-gray-500 text-xs"><span>Dip Pens</span></div>
+                    </div>
+                    <div class="p-3 bg-gray-800/40 border-t border-gray-700/40 text-center">
+                        <p class="text-sm font-bold text-yellow-400 mb-2">Rp 35.000</p>
+                        <button onclick="bukaModalVarian('dip pens')" class="w-full bg-tombol text-navBg font-bold py-2 px-4 rounded-xl text-xs uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+
+				<!-- Varian 4 -->
+                <div data-nama="fountain pen" class="bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-80 hover:border-tombol transition-all duration-300 group">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-2.5 text-xs md:text-sm tracking-wide border-b border-gray-700/40 capitalize">
+                        Fountain Pen
+                    </div>
+                    <div class="flex-grow relative overflow-hidden bg-black/20 flex items-center justify-center">
+                        <img src="fountain_pen.webp" alt="fountain pen" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden flex-col items-center text-gray-500 text-xs"><span>Fountain Pen</span></div>
+                    </div>
+                    <div class="p-3 bg-gray-800/40 border-t border-gray-700/40 text-center">
+                        <p class="text-sm font-bold text-yellow-400 mb-2">Rp 45.000</p>
+                        <button onclick="bukaModalVarian('fountain pen')" class="w-full bg-tombol text-navBg font-bold py-2 px-4 rounded-xl text-xs uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+
+				<!-- Varian 5 -->
+                <div data-nama="rollerball pens" class="bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-80 hover:border-tombol transition-all duration-300 group">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-2.5 text-xs md:text-sm tracking-wide border-b border-gray-700/40 capitalize">
+                        Rollerball Pens
+                    </div>
+                    <div class="flex-grow relative overflow-hidden bg-black/20 flex items-center justify-center">
+                        <img src="rollerball_pens.webp" alt="rollerball pens" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden flex-col items-center text-gray-500 text-xs"><span>Rollerball Pens</span></div>
+                    </div>
+                    <div class="p-3 bg-gray-800/40 border-t border-gray-700/40 text-center">
+                        <p class="text-sm font-bold text-yellow-400 mb-2">Rp 8.000</p>
+                        <button onclick="bukaModalVarian('rollerball pens')" class="w-full bg-tombol text-navBg font-bold py-2 px-4 rounded-xl text-xs uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+
+				<!-- Varian 6 -->
+                <div data-nama="bolpoint" class="bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-80 hover:border-tombol transition-all duration-300 group">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-2.5 text-xs md:text-sm tracking-wide border-b border-gray-700/40 capitalize">
+                        Bolpoint
+                    </div>
+                    <div class="flex-grow relative overflow-hidden bg-black/20 flex items-center justify-center">
+                        <img src="bolpoint_1.jpg" alt="bolpoint" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden flex-col items-center text-gray-500 text-xs"><span>Bolpoint</span></div>
+                    </div>
+                    <div class="p-3 bg-gray-800/40 border-t border-gray-700/40 text-center">
+                        <p class="text-sm font-bold text-yellow-400 mb-2">Rp 3.000</p>
+                        <button onclick="bukaModalVarian('bolpoint')" class="w-full bg-tombol text-navBg font-bold py-2 px-4 rounded-xl text-xs uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+			</div>
+		</div>
+
+		<!-- ================= KATEGORI 4: PENGHAPUS  ================= -->
+        <div class="mb-14">
+            <h2 class="text-xl md:text-2xl font-extrabold text-white uppercase tracking-wider mb-6 pb-2 border-b border-gray-700/60 flex items-center gap-2">
+                <span class="w-2 h-6 bg-tombol rounded-full"></span> Varian Penghapus
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Varian 1 -->
+                <div data-nama="penghapus beragam" class="bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-80 hover:border-tombol transition-all duration-300 group">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-2.5 text-xs md:text-sm tracking-wide border-b border-gray-700/40 capitalize">
+                        Penghapus Beragam
+                    </div>
+                    <div class="flex-grow relative overflow-hidden bg-black/20 flex items-center justify-center">
+                        <img src="penghapus_beragam.jpg" alt="penghapus beragam" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden flex-col items-center text-gray-500 text-xs"><span>Penghapus Beragam</span></div>
+                    </div>
+                    <div class="p-3 bg-gray-800/40 border-t border-gray-700/40 text-center">
+                        <p class="text-sm font-bold text-yellow-400 mb-2">Rp 4.000</p>
+                        <button onclick="bukaModalVarian('penghapus beragam')" class="w-full bg-tombol text-navBg font-bold py-2 px-4 rounded-xl text-xs uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+			</div>
+		</div>
+
+		<!-- ================= KATEGORI 5: PENGGARIS  ================= -->
+        <div class="mb-14">
+            <h2 class="text-xl md:text-2xl font-extrabold text-white uppercase tracking-wider mb-6 pb-2 border-b border-gray-700/60 flex items-center gap-2">
+                <span class="w-2 h-6 bg-tombol rounded-full"></span> Varian Penggaris
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Varian 1 -->
+                <div data-nama="penggaris" class="bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-80 hover:border-tombol transition-all duration-300 group">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-2.5 text-xs md:text-sm tracking-wide border-b border-gray-700/40 capitalize">
+                        Penggaris Plastik 
+                    </div>
+                    <div class="flex-grow relative overflow-hidden bg-black/20 flex items-center justify-center">
+                        <img src="penggaris_1.jpg" alt="penggaris" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden flex-col items-center text-gray-500 text-xs"><span>Penggaris</span></div>
+                    </div>
+                    <div class="p-3 bg-gray-800/40 border-t border-gray-700/40 text-center">
+                        <p class="text-sm font-bold text-yellow-400 mb-2">Rp 3.500</p>
+                        <button onclick="bukaModalVarian('penggaris')" class="w-full bg-tombol text-navBg font-bold py-2 px-4 rounded-xl text-xs uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+		
+				<!-- Varian 2 -->
+                <div data-nama="penggaris besi" class="bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-80 hover:border-tombol transition-all duration-300 group">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-2.5 text-xs md:text-sm tracking-wide border-b border-gray-700/40 capitalize">
+                        Penggaris Besi
+                    </div>
+                    <div class="flex-grow relative overflow-hidden bg-black/20 flex items-center justify-center">
+                        <img src="penggaris_besi.jpg" alt="penggaris besi" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden flex-col items-center text-gray-500 text-xs"><span>Penggaris Besi</span></div>
+                    </div>
+                    <div class="p-3 bg-gray-800/40 border-t border-gray-700/40 text-center">
+                        <p class="text-sm font-bold text-yellow-400 mb-2">Rp 8.000</p>
+                        <button onclick="bukaModalVarian('penggaris besi')" class="w-full bg-tombol text-navBg font-bold py-2 px-4 rounded-xl text-xs uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+
+			</div>
+		</div>
+
+		<!-- ================= KATEGORI 6: ISI BINDER  ================= -->
+        <div class="mb-14">
+            <h2 class="text-xl md:text-2xl font-extrabold text-white uppercase tracking-wider mb-6 pb-2 border-b border-gray-700/60 flex items-center gap-2">
+                <span class="w-2 h-6 bg-tombol rounded-full"></span> Varian Isi Binder
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Varian 1 -->
+                <div data-nama="isi binder" class="bg-kontainer rounded-2xl shadow-lg border-2 border-gray-700/30 overflow-hidden flex flex-col h-80 hover:border-tombol transition-all duration-300 group">
+                    <div class="bg-gray-800/80 text-white text-center font-bold py-2.5 text-xs md:text-sm tracking-wide border-b border-gray-700/40 capitalize">
+                        Isi Binder  
+                    </div>
+                    <div class="flex-grow relative overflow-hidden bg-black/20 flex items-center justify-center">
+                        <img src="isibinder_1.webp" alt="penggaris" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden flex-col items-center text-gray-500 text-xs"><span>Isi Binder</span></div>
+                    </div>
+                    <div class="p-3 bg-gray-800/40 border-t border-gray-700/40 text-center">
+                        <p class="text-sm font-bold text-yellow-400 mb-2">Rp 10.000</p>
+                        <button onclick="bukaModalVarian('isi binder')" class="w-full bg-tombol text-navBg font-bold py-2 px-4 rounded-xl text-xs uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+			</div>
+		</div>
+
+        <!-- TOMBOL KEMBALI -->
+        <div class="pt-10 flex justify-center">
+            <a href="Alat_tulis.html" class="w-full sm:w-1/2 text-center bg-transparent border-2 border-gray-600 text-white font-black py-3 rounded-xl shadow-md hover:border-tombol hover:text-tombol transition-all duration-300 text-sm tracking-wide uppercase">
+                Kembali ke Macam - Macam Alat Tulis
+            </a>
+        </div>
+
+    </main>
+
+    <!-- ================= MODAL VARIAN ALA TIKTOK (POP-UP) ================= -->
+    <div id="modalVarian" class="fixed inset-0 bg-black/70 z-50 flex items-end sm:items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <!-- Kotak Dialog Konten -->
+        <div class="bg-kontainer w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-6 space-y-6 transform translate-y-full sm:translate-y-0 sm:scale-95 transition-transform duration-300 border-t sm:border border-gray-700">
+            
+            <!-- Info Singkat Produk -->
+            <div class="flex justify-between items-start">
+                <div>
+                    <h3 id="modalNamaProduk" class="text-lg font-black text-white uppercase">Nama Produk</h3>
+                    <p id="modalHargaProduk" class="text-sm font-bold text-yellow-400 mt-1">Rp 0</p>
+                </div>
+                <button onclick="tutupModalVarian()" class="text-gray-400 hover:text-tombol text-xl font-bold px-2">&times;</button>
+            </div>
+
+            <!-- Wadah Opsi Dinamis -->
+            <div id="wadahOpsiVarian" class="space-y-4 max-h-60 overflow-y-auto pr-1">
+                <!-- Diisi via JavaScript -->
+            </div>
+
+            <!-- Atur Jumlah Kuantitas -->
+            <div class="flex justify-between items-center pt-2 border-t border-gray-700/60">
+                <span class="text-sm font-bold text-gray-300">JUMLAH</span>
+                <div class="flex items-center gap-3 bg-navBg px-3 py-1.5 rounded-xl border border-gray-700">
+                    <button onclick="ubahQtyModal(-1)" class="text-white font-bold text-lg px-2 hover:text-tombol">-</button>
+                    <span id="qtyModal" class="font-bold text-sm w-6 text-center text-white">1</span>
+                    <button onclick="ubahQtyModal(1)" class="text-white font-bold text-lg px-2 hover:text-tombol">+</button>
+                </div>
+            </div>
+
+            <!-- Tombol Konfirmasi Akhir -->
+            <button onclick="konfirmasiTambahKeranjang()" class="w-full bg-tombol text-navBg font-black py-3 rounded-xl uppercase tracking-wider hover:bg-white hover:text-tombol transition-all duration-300 shadow-md text-sm">
+                Konfirmasi & Masuk Keranjang
+            </button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-6 text-xs font-semibold bg-kontainer text-tulisan/40 border-t border-gray-800">
+        &copy; 2026 JASTIP Layanan Akademik.
+    </footer>
+
+    <!-- LOGIC JAVASCRIPT VARIAN & STORAGE -->
+    <script>
+        // Database Spesifikasi & Harga Produk ATK ala TikTok Shop[cite: 1]
+        const databaseVarian = {
+            'binder transparan aesthetic': {
+                nama: 'binder transparan aesthetic',
+                harga: 15000,
+                spek: [
+                    { nama: 'Ukuran', opsi: ['Besar', 'Sedang', 'Kecil'] },
+                    { nama: 'Warna bingkai', opsi: ['Biru', 'Abu', 'Merah', 'Hijau', 'Hitam', 'Coklat', 'Maron'] }
+                ]
+            },
+            'binder kulit premium': {
+                nama: 'Binder Kulit premium',
+                harga: 45000,
+                spek: [
+                    { nama: 'Ukuran', opsi: ['Besar', 'Sedang', 'Kecil'] },
+                    { nama: 'Warna', opsi: ['Biru', 'Abu', 'Merah', 'Hijau', 'Hitam', 'Coklat', 'Maron'] }
+                ]
+            },
+            'binder transparan pastel': {
+                nama: 'Binder Transparan Pastel',
+                harga: 18000,
+                spek: [
+                    { nama: 'Ukuran', opsi: ['Besar', 'Sedang', 'Kecil'] },
+                    { nama: 'Warna depan', opsi: ['Biru', 'Abu', 'Merah', 'Hijau', 'Hitam', 'Coklat', 'Maron'] }
+                ]
+            },
+            'binder smart ring': {
+                nama: 'Binder Smart Ring',
+                harga: 25000,
+                spek: [
+                    { nama: 'Ukuran', opsi: ['Besar', 'Sedang', 'Kecil'] },
+                    { nama: 'Warna', opsi: ['Biru', 'Abu', 'Merah', 'Hijau', 'Hitam', 'Coklat', 'Maron'] }
+                ]
+            },
+			'binder karakter': {
+				nama: 'Binder Karakter ',
+				harga: 22000,
+				spek: [
+					{ nama: 'Ukuran', opsi: ['Besar', 'Sedang', 'Kecil'] },
+					{ nama: 'Gambar karakter', opsi: ['Frozen', 'Upin Ipin', 'Mickey Mouse', 'SpongeBob', 'Doraemon', 'Minions ', 'Elsa'] }
+				]
+			},
+            'binder kain kanvas': {
+                nama: 'Binder Kain Kanvas',
+                harga: 35000,
+                spek: [
+                    { nama: 'Ukuran', opsi: ['Besar', 'Sedang', 'Kecil'] },
+                    { nama: 'Warna', opsi: ['Biru', 'Abu', 'Merah', 'Hijau', 'Hitam', 'Coklat', 'Maron'] }
+                ]
+            },
+            'binder holografik': {
+                nama: 'Binder Holografik',
+                harga: 28000,
+                spek: [
+                    { nama: 'Ukuran', opsi: ['Besar', 'Sedang', 'Kecil'] },
+                    { nama: 'Warna', opsi: ['Biru', 'Abu', 'Merah', 'Hijau', 'Hitam', 'Coklat', 'Maron'] }
+                ]
+            },
+			'buku tulis biasa': {
+				 nama: 'Buku Tulis Biasa',
+				 harga: 45000,
+				 spek: [
+					 { nama: 'Isi Lembar', opsi: ['38 Lembar', '58 Lembar', '100 Lembar'] },
+					 { nama: 'Warna', opsi: ['Biru', 'Abu', 'Merah', 'Hijau', 'Hitam', 'Coklat', 'Maron'] }
+				]
+			},
+			'buku tulis campus': {
+                 nama: 'Buku Tulis Campus',
+                 harga: 12000,
+                 spek: [
+                     { nama: 'Isi Lembar', opsi: ['50 Lembar', '100 Lembar', '200 Lembar'] },
+                     { nama: 'Warna', opsi: ['Biru', 'Abu', 'Merah', 'Hijau', 'Hitam', 'Coklat', 'Maron'] }
+                ]
+           },
+           'buku tulis kotak kotak': {
+                 nama: 'Buku Tulis Kotak-Kotak',
+                 harga: 6000,
+                 spek: [
+                     { nama: 'Ukuran Kotak', opsi: ['Kecil (0.5cm)', 'Sedang (1cm)'] },
+                     { nama: 'Isi Lembar', opsi: ['38 Lembar', '58 Lembar', '100 lembar'] }
+                ]
+          },
+          'buku tulis bergaris halus': {
+                nama: 'Buku Tulis Bergaris Halus',
+                harga: 7500,
+                spek: [
+                    { nama: 'Ukuran', opsi: ['A5', 'B5', 'Kwarto'] },
+                    { nama: 'Isi Lembar', opsi: ['38 Lembar', '58 Lembar'] }
+                ]
+          },
+          'pulpen gel': {
+                nama: 'Pulpen Gel',
+                harga: 5000,
+                spek: [
+					{ nama: 'warna', opsi: ['Biru', 'Merah', 'Hitam'] }
+                ]
+          },
+          'surgical pen': {
+                nama: 'Surgical Pen',
+                harga: 15000,
+                spek: [
+                    { nama: 'Ukuran', opsi: ['0,1 mm', '0,2 mm', '0,3 mm', '0,4 mm', '0,5 mm'] },
+                    { nama: 'Warna', opsi: ['Putih', 'Hitam'] }
+                ]
+         },
+         'dip pens': {
+                nama: 'Dip Pens',
+                harga: 35000,
+                spek: [
+                    { nama: 'Ukuran', opsi: ['0,2 mm (Mata pena paling runcing untuk detail halus)', '1,5 mm (Mata pena datar untuk tulisan kaligrafi)', '0,5 (Standar)'] },
+                    { nama: 'warna', opsi: ['Biru', 'Merah', 'Hitam', 'Putih'] }
+               ]
+         },
+         'fountain pen': {
+               nama: 'Fountain Pen',
+               harga: 45000,
+               spek: [
+                   { nama: 'Warna', opsi: ['Hitam', 'Putuh'] }
+               ]
+         },
+         'rollerball pens': {
+               nama: 'Rollerball Pens',
+               harga: 8000,
+               spek: [
+                   { nama: 'Warna', opsi: ['Biru', 'Abu', 'Merah', 'Hijau', 'Hitam', 'Coklat', 'Merah muda', 'Hijau muda', 'Putuh', 'Ungu', 'Cream'] }
+               ]
+        },
+        'bolpoint': {
+               nama: 'Bolpoint',
+               harga: 3000,
+               spek: [
+               ]
+        },
+        'penghapus beragam': {
+               nama: 'Penghapus Beragam',
+               harga: 4000,
+               spek: [
+                   { nama: 'Merek', opsi: ['Faber-Castell', 'Joyko', 'Deli', 'Kenko', 'Lyra'] },
+                   { nama: 'Warna', opsi: ['Hitam', 'Putih'] }
+               ]
+        },
+        'penggaris': {
+               nama: 'Penggaris',
+               harga: 3500,
+               spek: [
+                   { nama: 'Ukuran', opsi: ['15 cm', '30 cm'] },
+              ]
+        },
+		'penggaris besi': {
+               nama: 'Penggaris Besi',
+               harga: 8000,
+               spek: [
+                   { nama: 'Ukuran', opsi: ['15 cm', '30 cm'] },
+              ]
+        },
+        'isi binder': {
+               nama: 'Isi Binder',
+               harga: 10000,
+               spek: [
+                   { nama: 'Ukuran', opsi: ['A5', 'B5'] },
+                   { nama: 'Isi Lembar', opsi: ['50 Lembar', '100 Lembar'] }
+              ]
+        }
+        };
+
+        let produkAktif = null;
+        let kuantitasAktif = 1;
+        let keranjang = JSON.parse(localStorage.getItem('jastip_keranjang')) || [];
+
+        function perbaruiBadge() {
+            const badge = document.getElementById('badgeKeranjang');
+            const totalItem = keranjang.reduce((sum, item) => sum + item.jumlah, 0);
+            if(totalItem > 0) {
+                badge.textContent = totalItem;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function bukaModalVarian(idProduk) {
+            const data = databaseVarian[idProduk];
+            if (!data) return;
+
+            produkAktif = { id: idProduk, namaDasar: data.nama, harga: data.harga, pilihan: {} };
+            kuantitasAktif = 1;
+            document.getElementById('qtyModal').textContent = kuantitasAktif;
+            document.getElementById('modalNamaProduk').textContent = data.nama;
+            document.getElementById('modalHargaProduk').textContent = 'Rp ' + data.harga.toLocaleString('id-ID');
+
+            // Generate HTML Opsi seperti TikTok Shop[cite: 1]
+            const wadah = document.getElementById('wadahOpsiVarian');
+            wadah.innerHTML = "";
+
+            data.spek.forEach((kategori, katIdx) => {
+                let opsiHtml = `<div class="space-y-2">
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-wide">${kategori.nama}</span>
+                    <div class="flex flex-wrap gap-2">`;
+                
+                kategori.opsi.forEach((pilihan, pilIdx) => {
+                    // Default memilih opsi pertama secara otomatis[cite: 1]
+                    if(pilIdx === 0) produkAktif.pilihan[kategori.nama] = pilihan;
+
+                    opsiHtml += `
+                        <button id="btn-variant-${katIdx}-${pilIdx}" 
+                                onclick="pilihVarianElemen('${kategori.nama}', '${pilihan}', ${katIdx}, ${pilIdx}, ${kategori.opsi.length})"
+                                class="text-xs px-3 py-2 rounded-xl border font-semibold transition-all duration-200 ${pilIdx === 0 ? 'bg-tombol text-navBg border-tombol' : 'bg-navBg text-white border-gray-700 hover:border-gray-500'}">
+                            ${pilihan}
+                        </button>`;
+                });
+                opsiHtml += `</div></div>`;
+                wadah.innerHTML += opsiHtml;
+            });
+
+            // Munculkan Modal dengan animasi smooth[cite: 1]
+            const modal = document.getElementById('modalVarian');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.firstElementChild.classList.remove('translate-y-full', 'sm:scale-95');
+            }, 10);
+        }
+
+        function pilihVarianElemen(kategoriNama, nilaiPilihan, katIdx, pilIdx, totalOpsi) {
+            // Update data JavaScript[cite: 1]
+            produkAktif.pilihan[kategoriNama] = nilaiPilihan;
+
+            // Reset semua style button di kelompok kategori yang sama[cite: 1]
+            for(let i = 0; i < totalOpsi; i++) {
+                const btn = document.getElementById(`btn-variant-${katIdx}-${i}`);
+                if(btn) {
+                    btn.className = "text-xs px-3 py-2 rounded-xl border font-semibold transition-all duration-200 bg-navBg text-white border-gray-700 hover:border-gray-500";
+                }
+            }
+            // Set style aktif pada button yang diklik[cite: 1]
+            const btnAktif = document.getElementById(`btn-variant-${katIdx}-${pilIdx}`);
+            btnAktif.className = "text-xs px-3 py-2 rounded-xl border font-semibold transition-all duration-200 bg-tombol text-navBg border-tombol";
+        }
+
+        function ubahQtyModal(angka) {
+            kuantitasAktif += angka;
+            if(kuantitasAktif < 1) kuantitasAktif = 1;
+            document.getElementById('qtyModal').textContent = kuantitasAktif;
+        }
+
+        function tutupModalVarian() {
+            const modal = document.getElementById('modalVarian');
+            modal.classList.add('opacity-0');
+            modal.firstElementChild.classList.add('translate-y-full');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function konfirmasiTambahKeranjang() {
+            // Merangkai string nama produk + variannya yang dipilih[cite: 1]
+            let susunanVarian = [];
+            for (let key in produkAktif.pilihan) {
+                susunanVarian.push(`${produkAktif.pilihan[key]}`);
+            }
+            const namaLengkapProdukVarian = `${produkAktif.namaDasar} [${susunanVarian.join(' / ')}]`;
+
+            // Proses simpan ke array keranjang belanja beserta harganya[cite: 1]
+            const indexItem = keranjang.findIndex(item => item.nama === namaLengkapProdukVarian);
+            if (indexItem > -1) {
+                keranjang[indexItem].jumlah += kuantitasAktif;
+            } else {
+                keranjang.push({ 
+                    nama: namaLengkapProdukVarian, 
+                    jumlah: kuantitasAktif, 
+                    harga: produkAktif.harga 
+                });
+            }
+
+            localStorage.setItem('jastip_keranjang', JSON.stringify(keranjang));
+            perbaruiBadge();
+            tutupModalVarian();
+            alert(`Berhasil menambahkan ${kuantitasAktif} pcs ke keranjang!\n\nSpesifikasi:\n${namaLengkapProdukVarian}\nHarga: Rp ${produkAktif.harga.toLocaleString('id-ID')}`);
+        }
+
+        // Panggilan awal load badge navbar[cite: 1]
+        perbaruiBadge();
+
+		// ====== LOGIKA FITUR PENCARIAN ATK ======
+		const inputPencarian = document.getElementById('pencarianAtk');
+		const pesanKosong = document.getElementById('pesanKosong');
+
+		if (inputPencarian) {
+			inputPencarian.addEventListener('input', function () {
+				const kataKunci = this.value.toLowerCase().trim();
+				// Mengambil semua elemen kartu yang memiliki atribut data-nama[cite: 1]
+				const semuaKartuProduk = document.querySelectorAll('[data-nama]');
+				let itemDitemukan = false;
+
+				semuaKartuProduk.forEach(kartu => {
+					const namaProduk = kartu.getAttribute('data-nama').toLowerCase();
+					
+					// Jika nama produk mengandung kata kunci yang diketik[cite: 1]
+					if (namaProduk.includes(kataKunci)) {
+						kartu.style.display = 'flex'; // Tampilkan kartu[cite: 1]
+						itemDitemukan = true;
+					} else {
+						kartu.style.display = 'none'; // Sembunyikan kartu[cite: 1]
+					}
+				});
+
+				// Tampilkan pesan jika item tidak ada yang cocok[cite: 1]
+				if (itemDitemukan || kataKunci === "") {
+					pesanKosong.classList.add('hidden');
+				} else {
+					pesanKosong.classList.remove('hidden');
+				}
+			});
+		}	
+    </script>
+</body>
+</html>
